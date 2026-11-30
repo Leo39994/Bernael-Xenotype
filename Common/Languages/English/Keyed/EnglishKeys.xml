@@ -1,6 +1,6 @@
 <LanguageData>
-    <BX_SoulboundAdoptionTargetInfo>A usable bed, crib, or sleeping spot for a child under the age of 13.</BX_SoulboundAdoptionTargetInfo>
-    <BX_SoulboundAdoptionChildIneligible>This pawn must be a child under the age of 13.</BX_SoulboundAdoptionChildIneligible>
+    <BX_SoulboundAdoptionTargetInfo>A usable bed, crib, or sleeping spot for a baby or child under the age of 13.</BX_SoulboundAdoptionTargetInfo>
+    <BX_SoulboundAdoptionChildIneligible>This pawn must be a baby or child under the age of 13.</BX_SoulboundAdoptionChildIneligible>
     <BX_SoulboundAdoptionChildNoBed>The bed, crib, or sleeping spot must be usable by the child.</BX_SoulboundAdoptionChildNoBed>
     <BX_SoulboundAdoptionAdopterIneligible>The adoptive parent must be a colonist with an active Soulbound Adoption gene.</BX_SoulboundAdoptionAdopterIneligible>
     <BX_SoulboundAdoptionCooldown>Soulbound Adoption will be ready in {0}.</BX_SoulboundAdoptionCooldown>

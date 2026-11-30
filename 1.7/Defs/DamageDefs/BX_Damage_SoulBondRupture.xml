@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <DamageDef>
+    <defName>BX_SoulBondRupture</defName>
+    <label>soul-bond rupture</label>
+    <deathMessage>{0}'s soul was ruptured from their body, due to the death of their soul-bonded child.</deathMessage>
+    <hasForcefulImpact>false</hasForcefulImpact>
+    <makesBlood>false</makesBlood>
+    <canInterruptJobs>false</canInterruptJobs>
+  </DamageDef>
+</Defs>
