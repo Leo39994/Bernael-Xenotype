@@ -11,7 +11,7 @@
         <label>vanquish</label>
         <description>Deliver an unavoidable psychic strike. Targets below 50% health take three times normal melee damage. Killing the target immediately recharges Vanquish, restores 20% psyfocus, and clears all neural heat.</description>
         <abilityClass>Bernael_Xenotype.Ability_Vanquish</abilityClass>
-        <iconPath>Things/Weapons/LifeVanquisher/LifeVanquisher</iconPath>
+        <iconPath>UI/Icons/Abilities/BX_Vanquish</iconPath>
         <cooldownTicksRange>15000</cooldownTicksRange>
         <hostile>true</hostile>
         <jobDef>BX_CastVanquish</jobDef>

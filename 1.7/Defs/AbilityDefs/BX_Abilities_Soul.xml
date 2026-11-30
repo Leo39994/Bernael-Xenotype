@@ -51,7 +51,7 @@ Front-facing souls home in on nearby enemies within a tactical cone, while unali
 
 One soul projectile is released for every 5% Soul Saturation, up to 20 projectiles at a full reservoir.</description>
 		<abilityClass>Bernael_Xenotype.Ability_RancorOfSouls</abilityClass>
-		<iconPath>UI/Icons/Genes/BX_SoulEater</iconPath>
+		<iconPath>UI/Icons/Abilities/BX_RancorOfSouls</iconPath>
 		<category>Bernael</category>
 		<displayOrder>110</displayOrder>
 		<jobDef>CastAbilityOnThingWithoutWeapon</jobDef>

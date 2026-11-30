@@ -6,8 +6,8 @@
     <labelShortAdj>soulbound</labelShortAdj>
     <description>Carriers of this gene are sterile. To propagate their lineage, they must adopt infants or children and perform a dark adoption ritual. The carrier binds their soul to the child, infuses them with their xenotype, and erases old familial bonds. However, this profound soul-weave forces the carrier to feel every pain suffered by the child. If the child dies before reaching biological age 14, the rupture of the soul-bond kills the parent. Once the adoptee reaches 14, the bond stabilizes vulnerability fades.</description>
     <geneClass>Bernael_Xenotype.Gene_SoulboundAdoption</geneClass>
-    <iconPath>UI/Icons/Genes/Gene_Sterile</iconPath>
-    <displayOrderInCategory>101</displayOrderInCategory>
+    <iconPath>UI/Icons/Genes/BX_SoulboundAdoption</iconPath>
+		<displayOrderInCategory>1</displayOrderInCategory>
     <sterilize>true</sterilize>
     <minAgeActive>13</minAgeActive>
     <biostatMet>1</biostatMet>
@@ -15,5 +15,13 @@
     <statFactors>
       <Fertility>0</Fertility>
     </statFactors>
+    <prerequisite>BX_SoulEater</prerequisite>
+		<modExtensions>
+			<li MayRequire="OskarPotocki.VanillaFactionsExpanded.Core" Class="VEF.Genes.GeneExtension">
+				<backgroundPathXenogenes>UI/Icons/Genes/BX_XenogenesSoul</backgroundPathXenogenes>
+				<backgroundPathEndogenes>UI/Icons/Genes/BX_XenogenesSoul</backgroundPathEndogenes>
+				<backgroundPathArchite>UI/Icons/Genes/BX_XenogenesSoul</backgroundPathArchite>
+			</li>
+		</modExtensions>
   </GeneDef>
 </Defs>
