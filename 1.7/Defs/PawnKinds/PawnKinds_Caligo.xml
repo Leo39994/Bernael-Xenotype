@@ -3,7 +3,7 @@
 
   <PawnKindDef Name="BX_CaligoBase" Abstract="True">
     <race>Human</race>
-    <defaultFactionDef>BX_SovereignsCaligo</defaultFactionDef>
+    <defaultFactionDef>BX_Demons</defaultFactionDef>
     <initialWillRange>0~1</initialWillRange>
     <initialResistanceRange>55~65</initialResistanceRange>
     <styleItemTags MayRequire="Ludeon.RimWorld.Anomaly">
