@@ -5,7 +5,7 @@
     <defName>BX_BabyBond_Feeder</defName>
     <label>soulbound parent</label>
     <labelNoun>a soulbound parent bond</labelNoun>
-    <description>A supernatural link binds this parent to an adopted child. The parent feels the child's pain as their own and will die if the child dies before reaching the age of 14.</description>
+    <description>A supernatural link binds this parent to an adopted child. The parent feels the child's pain as their own and will die if the child dies before reaching the age of 13.</description>
     <hediffClass>Bernael_Xenotype.Hediff_SoulboundParentBond</hediffClass>
     <defaultLabelColor>(0.9, 0.6, 0.9)</defaultLabelColor>
     <isBad>false</isBad>

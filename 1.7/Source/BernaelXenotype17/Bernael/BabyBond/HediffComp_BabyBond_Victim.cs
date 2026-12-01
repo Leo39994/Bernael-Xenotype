@@ -53,8 +53,8 @@ namespace Bernael_Xenotype
                 return;
             }
 
-            DamageInfo feedDinfo = new DamageInfo(DamageDefOf.Deterioration, 99999f, instigator: Pawn);
-            BondedFeeder.Kill(feedDinfo, culprit);
+            DamageInfo feedDinfo = new DamageInfo(BernaelDefOf.BX_SoulBondRupture, 99999f);
+            BondedFeeder.Kill(feedDinfo);
         }
 
         public override void CompExposeData()

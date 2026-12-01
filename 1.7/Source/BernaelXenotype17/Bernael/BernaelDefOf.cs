@@ -36,6 +36,7 @@ namespace Bernael_Xenotype
         public static HediffDef BX_PsychicOverchargeHediff;
         public static HediffDef BX_MaliciousSeal;
         public static DamageDef BX_CursedFlame;
+        public static DamageDef BX_SoulBondRupture;
         public static AbilityDef BX_LifeDrain;
         public static AbilityDef BX_FoldShift;
         public static AbilityDef BX_TraverseTheFold;

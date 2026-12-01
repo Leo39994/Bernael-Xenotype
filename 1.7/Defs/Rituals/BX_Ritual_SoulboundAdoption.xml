@@ -20,7 +20,7 @@
         <mustBeAbleToReachTarget>true</mustBeAbleToReachTarget>
       </li>
       <li Class="Bernael_Xenotype.RitualRole_SoulboundChild">
-        <label>adopted child</label>
+        <label>adopted baby or child</label>
         <id>child</id>
         <maxCount>1</maxCount>
         <required>true</required>
@@ -131,7 +131,7 @@
     <countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
     <selectionWeight>1</selectionWeight>
     <ritualPatternBase>BX_SoulboundAdoption</ritualPatternBase>
-    <iconPath>UI/Icons/Genes/Gene_Sterile</iconPath>
+    <iconPath>UI/Icons/Genes/BX_SoulboundAdoption</iconPath>
     <usesIdeoVisualEffects>false</usesIdeoVisualEffects>
     <mergeRitualGizmosFromAllIdeos>true</mergeRitualGizmosFromAllIdeos>
     <useRepeatPenalty>false</useRepeatPenalty>

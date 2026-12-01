@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <GeneDef ParentName="FertilityBase">
+  <GeneDef>
     <defName>BX_SoulboundAdoption</defName>
     <label>soulbound adoption</label>
     <labelShortAdj>soulbound</labelShortAdj>
-    <description>Carriers of this gene are sterile. To propagate their lineage, they must adopt infants or children and perform a dark adoption ritual. The carrier binds their soul to the child, infuses them with their xenotype, and erases old familial bonds. However, this profound soul-weave forces the carrier to feel every pain suffered by the child. If the child dies before reaching biological age 14, the rupture of the soul-bond kills the parent. Once the adoptee reaches 14, the bond stabilizes vulnerability fades.</description>
+    <description>Carriers of this gene can adopt babies or children through a dark adoption ritual. The carrier binds their souls together, infuses them with their xenotype, and erases old familial bonds. This profound soul-weave forces the parent to feel every pain suffered by their adopted child, until maturation. If the child dies before reaching biological age 13, the rupture of the soul-bond kills the parent.</description>
     <geneClass>Bernael_Xenotype.Gene_SoulboundAdoption</geneClass>
     <iconPath>UI/Icons/Genes/BX_SoulboundAdoption</iconPath>
 		<displayOrderInCategory>1</displayOrderInCategory>
-    <sterilize>true</sterilize>
+    <displayCategory>BX_DarkEnergy</displayCategory>
+    <displayOrderInCategory>101</displayOrderInCategory>
+
     <minAgeActive>13</minAgeActive>
-    <biostatMet>1</biostatMet>
     <biostatCpx>2</biostatCpx>
-    <statFactors>
-      <Fertility>0</Fertility>
-    </statFactors>
+
     <prerequisite>BX_SoulEater</prerequisite>
 		<modExtensions>
 			<li MayRequire="OskarPotocki.VanillaFactionsExpanded.Core" Class="VEF.Genes.GeneExtension">

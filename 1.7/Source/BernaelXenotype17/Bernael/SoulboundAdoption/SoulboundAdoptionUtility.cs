@@ -8,13 +8,18 @@ namespace Bernael_Xenotype
     public static class SoulboundAdoptionUtility
     {
         public const float MaximumAdoptionAge = 13f;
-        public const float BondReleaseAge = 14f;
+        public const float BondReleaseAge = 13f;
         private static readonly Dictionary<Building_Bed, bool> BedEligibilityCache = [];
         private static int bedEligibilityCacheTick = -1;
 
         public static bool IsEligibleChild(Pawn pawn)
         {
             if (pawn == null || pawn.Dead || !pawn.RaceProps.Humanlike || pawn.ageTracker == null)
+            {
+                return false;
+            }
+            DevelopmentalStage developmentalStage = pawn.ageTracker.CurLifeStage.developmentalStage;
+            if (developmentalStage is not (DevelopmentalStage.Newborn or DevelopmentalStage.Baby or DevelopmentalStage.Child))
             {
                 return false;
             }
