@@ -14,7 +14,7 @@
 		<category>Bernael</category>
 		<displayOrder>100</displayOrder>
 		<jobDef>CastAbilityOnThing</jobDef>
-		<warmupStartSound>BX_SoulDrain</warmupStartSound>
+		<warmupSound>BX_SoulDrain</warmupSound>
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
 		<verbProperties>
@@ -62,7 +62,7 @@ One soul projectile is released for every 5% Soul Saturation, up to 20 projectil
 		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
 		<disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
 		<showCastingProgressBar>true</showCastingProgressBar>
-		<warmupStartSound>BX_SoulDrain</warmupStartSound>
+		<warmupStartSound>BX_SoulDrainStart</warmupStartSound>
 		<statBases>
 			<Ability_EffectRadius>12</Ability_EffectRadius>
 		</statBases>

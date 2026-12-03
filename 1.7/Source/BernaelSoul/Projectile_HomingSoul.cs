@@ -237,6 +237,53 @@ namespace Bernael_Xenotype
             }
         }
 
+        private bool BlocksRancorSoul(IntVec3 cell)
+        {
+            if (!cell.InBounds(Map)) return true;
+            if (cell.Filled(Map)) return true;
+            Building edifice = cell.GetEdifice(Map);
+            return edifice != null && edifice.def.passability == Traversability.Impassable;
+        }
+
+        private bool TryCollideWall(Vector3 previousPos, Vector3 currentPos)
+        {
+            if (!rancorSoul || Destroyed) return false;
+            IntVec3 startCell = previousPos.ToIntVec3();
+            IntVec3 endCell = currentPos.ToIntVec3();
+            if (startCell == endCell)
+            {
+                if (BlocksRancorSoul(endCell) && !BlocksRancorSoul(launchPosition))
+                {
+                    Impact(endCell.GetFirstThing<Thing>(Map) ?? (Thing)endCell.GetEdifice(Map), false);
+                    return true;
+                }
+                return false;
+            }
+            Vector3 delta = (currentPos - previousPos).Yto0();
+            float dist = delta.magnitude;
+            int steps = Mathf.Max(1, Mathf.CeilToInt(dist / 0.25f));
+            IntVec3 lastChecked = startCell;
+            for (int i = 1; i <= steps; i++)
+            {
+                float t = (float)i / steps;
+                IntVec3 sampleCell = (previousPos.Yto0() + delta * t).ToIntVec3();
+                if (sampleCell == lastChecked) continue;
+                lastChecked = sampleCell;
+                if (sampleCell == launchPosition && BlocksRancorSoul(launchPosition))
+                    continue;
+
+                if (BlocksRancorSoul(sampleCell))
+                {
+                    Thing blocker = sampleCell.GetFirstThing<Pawn>(Map)
+                        ?? (Thing)sampleCell.GetEdifice(Map)
+                        ?? sampleCell.GetFirstThing<Thing>(Map);
+                    Impact(blocker, false);
+                    return true;
+                }
+            }
+            return false;
+        }
+
         protected override void TickInterval(int delta)
         {
             if (rancorSoul)
@@ -252,12 +299,25 @@ namespace Bernael_Xenotype
             if (rancorContinuous && !rancorOutward)
             {
                 // UpdateRateTicks keeps the native collision sweep to one tick per steering step.
-                for (int i = 0; i < delta && !Destroyed; i++) AdvanceRancor();
+                for (int i = 0; i < delta && !Destroyed; i++)
+                {
+                    Vector3 stepStart = ExactPosition;
+                    AdvanceRancor();
+                    if (!Destroyed && TryCollideWall(stepStart, ExactPosition))
+                    {
+                        return;
+                    }
+                }
                 return;
             }
             if (rancorOutward || rancorTurning)
             {
-                AdvanceProjectile(delta, ExactPosition);
+                Vector3 beforeStep = ExactPosition;
+                AdvanceProjectile(delta, beforeStep);
+                if (!Destroyed)
+                {
+                    TryCollideWall(beforeStep, ExactPosition);
+                }
                 return;
             }
             if (!visualTrackingEnabled)
@@ -314,7 +374,11 @@ namespace Bernael_Xenotype
                     target = null;
                 }
             }
-            if (target != null && !target.Dead && target.Spawned && target.Map == Map && WithinTrackingRange(target))
+            bool hasVisibleTarget = target != null && !target.Dead && target.Spawned && target.Map == Map
+                && WithinTrackingRange(target)
+                && GenSight.LineOfSight(at.ToIntVec3(), target.Position, Map, skipFirstCell: true);
+
+            if (hasVisibleTarget)
                 rancorAim = target.DrawPos + missOffset;
             // Only commit aim if a tracked entity was lost;
             // untargeted cell shots keep their initial radial destination.
@@ -409,6 +473,11 @@ namespace Bernael_Xenotype
                 if (rancorOutward)
                 {
                     Vector3 at = ExactPosition;
+                    if (BlocksRancorSoul(at.ToIntVec3()) || BlocksRancorSoul(destination.ToIntVec3()))
+                    {
+                        base.ImpactSomething();
+                        return;
+                    }
                     rancorOutward = false;
                     rancorTurning = true;
                     PrepareRancorStep(at);
@@ -420,6 +489,11 @@ namespace Bernael_Xenotype
             {
                 // Reaching the radial waypoint is not a hit. Keep the target and normal Bullet damage.
                 Vector3 at = ExactPosition;
+                if (BlocksRancorSoul(at.ToIntVec3()))
+                {
+                    base.ImpactSomething();
+                    return;
+                }
                 Vector3 aim = intendedTarget.Pawn is Pawn pawn && pawn.Spawned && pawn.Map == Map
                     ? pawn.DrawPos + missOffset : rancorAim;
                 if (rancorOutward)

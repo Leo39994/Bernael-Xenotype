@@ -4,6 +4,7 @@
   <PawnKindDef ParentName="BX_CaligoBase">
     <defName>BX_Caligo_Bogeyman</defName>
     <label>bogeyman</label>
+    <defaultFactionDef>AncientsHostile</defaultFactionDef>
     <factionHostileOnDeath>true</factionHostileOnDeath>
     <combatPower>50</combatPower>
     <minGenerationAge>20</minGenerationAge>

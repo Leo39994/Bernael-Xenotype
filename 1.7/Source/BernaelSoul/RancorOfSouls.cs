@@ -246,7 +246,7 @@ namespace Bernael_Xenotype
 
             Vector3 origin = burstCenter ?? caster.DrawPos;
             GenSpawn.Spawn(projectile, origin.ToIntVec3(), caster.Map);
-            projectile.Launch(caster, origin, target, target, ProjectileHitFlags.IntendedTarget, true);
+            projectile.Launch(caster, origin, target, target, ProjectileHitFlags.All, true);
             if (burstAngle.HasValue && projectile is Projectile_HomingSoul soul)
                 soul.BeginRancorBurst(burstAngle.Value);
         }
@@ -514,6 +514,8 @@ namespace Bernael_Xenotype
                 // Souls outside this front cone will ignore the target and fly straight.
                 // if (dot < 0f) continue;
                 if (dot < 0.866f) continue;
+                if (!GenSight.LineOfSight(release.ToIntVec3(), tmpTargets[i].Position, volley.caster.Map, skipFirstCell: true))
+                    continue;
                 float score = BurstTargetScore(tmpTargets[i], release, outward);
                 if (score < bestScore)
                 {
@@ -535,6 +537,8 @@ namespace Bernael_Xenotype
             {
                 Vector3 direction = (tmpTargets[i].DrawPos - volley.burstCenter).Yto0().normalized;
                 if (Vector3.Dot(sector, direction) < 0.866f) continue;
+                if (!GenSight.LineOfSight(release.ToIntVec3(), tmpTargets[i].Position, volley.caster.Map, skipFirstCell: true))
+                    continue;
                 float score = BurstTargetScore(tmpTargets[i], release, outward) + assigned[i] * 0.8f;
                 if (score < bestScore)
                 {

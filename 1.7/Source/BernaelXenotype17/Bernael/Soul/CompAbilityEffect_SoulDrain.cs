@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Bernael_Xenotype
@@ -11,7 +12,11 @@ namespace Bernael_Xenotype
 
         public override IEnumerable<Mote> CustomWarmupMotes(LocalTargetInfo target)
         {
-            SoulDrainVisuals.Begin(parent.pawn, target.Pawn, parent);
+            Pawn victim = target.Pawn;
+            float existingSeverity = victim?.health?.hediffSet?.GetFirstHediffOfDef(BernaelDefOf.BX_SoulDrained)?.Severity ?? 0f;
+            float totalSeverity = Mathf.Max(0f, existingSeverity + Props.hediffSeverity);
+            float maxDrainAmount = Mathf.Min(1f, Mathf.Lerp(0.5f, 1f, totalSeverity / 0.9f));
+            SoulDrainVisuals.Begin(parent.pawn, victim, parent, maxDrainAmount);
             yield break;
         }
 

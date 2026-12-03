@@ -8,11 +8,11 @@ namespace Bernael_Xenotype
 {
     public static class SoulDrainVisuals
     {
-        public static void Begin(Pawn caster, Pawn victim, Ability ability)
+        public static void Begin(Pawn caster, Pawn victim, Ability ability, float maxDrainAmount = 1f)
         {
             if (!CanBegin(caster, victim)) return;
             caster.Map.GetComponent<SoulDrainMapComponent>().Begin(
-                caster, victim, ability);
+                caster, victim, ability, maxDrainAmount: maxDrainAmount);
         }
 
         public static void BeginFeeding(Pawn caster, Pawn victim, int remainingTicks)
@@ -67,13 +67,14 @@ namespace Bernael_Xenotype
         internal static Mesh Quad => quad;
         public SoulDrainMapComponent(Map map) : base(map) { }
 
-        public void Begin(Pawn caster, Pawn victim, Ability ability, int duration = -1, bool prisonerFeeding = false)
+        public void Begin(Pawn caster, Pawn victim, Ability ability, int duration = -1, bool prisonerFeeding = false, float maxDrainAmount = 1f)
         {
             for (int i = 0; i < links.Count; i++)
                 if (links[i].caster == caster && links[i].victim == victim && links[i].endTick < 0) return;
             links.Add(new SoulDrainLink {
                 caster = caster, victim = victim, ability = ability,
                 prisonerFeeding = prisonerFeeding,
+                maxDrainAmount = Mathf.Clamp01(maxDrainAmount),
                 startTick = Find.TickManager.TicksGame, endTick = -1,
                 drainTicks = Math.Max(1, duration >= 0 ? duration :
                     ((caster.stances.curStance as Stance_Warmup)?.ticksLeft ?? 120))
@@ -291,6 +292,7 @@ namespace Bernael_Xenotype
         public int startTick, endTick = -1;
         public bool committed;
         public bool prisonerFeeding;
+        public float maxDrainAmount = 1f;
         public int drainTicks = 120;
         private string snapshotPng;
         private Texture2D snapshot;
@@ -308,7 +310,7 @@ namespace Bernael_Xenotype
 
         public float DrainAmount(int now)
         {
-            float amount = Mathf.SmoothStep(0, 1, Progress(now));
+            float amount = Mathf.SmoothStep(0, 1, Progress(now)) * maxDrainAmount;
             if (!committed && endTick >= 0)
                 amount *= 1f - Mathf.SmoothStep(0, 1, Mathf.Clamp01((now - endTick) / 12f));
             return amount;
@@ -370,6 +372,7 @@ namespace Bernael_Xenotype
             Scribe_Values.Look(ref endTick, "endTick", -1);
             Scribe_Values.Look(ref committed, "committed");
             Scribe_Values.Look(ref prisonerFeeding, "prisonerFeeding");
+            Scribe_Values.Look(ref maxDrainAmount, "maxDrainAmount", 1f);
             Scribe_Values.Look(ref drainTicks, "drainTicks", 120);
             if (Scribe.mode == LoadSaveMode.Saving && snapshot != null && snapshotPng.NullOrEmpty())
                 snapshotPng = Convert.ToBase64String(ImageConversion.EncodeToPNG(snapshot));

@@ -39,12 +39,16 @@ namespace Bernael_Xenotype
             }
 
             var component = parms.pawn.Map?.GetComponent<SoulDrainMapComponent>();
-            if (component != null && 
-                component.TryGetPallor(parms.pawn, out var activeMaterials, out float activeAmount) && 
-                activeAmount > amount)
+            if (component != null &&
+                component.TryGetPallor(parms.pawn, out var activeMaterials, out float activeAmount) &&
+                activeAmount > 0.001f)
             {
-                materials = activeMaterials;
-                amount = activeAmount;
+                float drainAmount = Mathf.Clamp01(activeAmount);
+                if (drainAmount > amount)
+                {
+                    materials = activeMaterials;
+                    amount = drainAmount;
+                }
             }
             if (materials == null || amount <= 0.001f || !SoulDrainMapComponent.EnsureMaterial())
                 return;

@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+
   <SoundDef>
-    <defName>BX_SoulDrain</defName>
+    <defName>BX_SoulDrainStart</defName>
     <context>MapOnly</context>
-    <maxSimultaneous>4</maxSimultaneous>
+    <maxSimultaneous>5</maxSimultaneous>
     <subSounds>
       <li>
         <grains><li Class="AudioGrain_Clip"><clipPath>drain_begin</clipPath></li></grains>
@@ -14,4 +15,22 @@
       </li>
     </subSounds>
   </SoundDef>
+
+  <SoundDef>
+    <defName>BX_SoulDrain</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>5</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <sustain>True</sustain>
+    <subSounds>
+      <li>
+        <grains><li Class="AudioGrain_Clip"><clipPath>drain_begin</clipPath></li></grains>
+        <volumeRange>130</volumeRange>
+        <pitchRange>1</pitchRange>
+        <distRange>24~40</distRange>
+        <muteWhenPaused>true</muteWhenPaused>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

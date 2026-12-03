@@ -12,28 +12,37 @@ namespace Bernael_Xenotype
         private const float SearchRadius = 19.9f;
         private const float SearchRadiusSq = SearchRadius * SearchRadius;
         private static readonly Type EBSGResourceGeneType = AccessTools.TypeByName("EBSGFramework.ResourceGene");
+
         public override bool BreakCanOccur(Pawn pawn)
         {
-            if (pawn == null || !pawn.Spawned || pawn.abilities == null || pawn.genes == null)
+            if (!ModsConfig.BiotechActive)
             {
                 return false;
             }
+            bool hasSoul = pawn.genes.HasActiveGene(BernaelDefOf.BX_SoulEater) && pawn.genes.HasActiveGene(BernaelDefOf.BX_EssenceHarvest);
+            bool hasGrace = ModsConfig.IsActive("Sov.Nephilim") &&
+                pawn.genes.HasActiveGene(BernaelDefOf.GS_Grace_New) &&
+                pawn.genes.HasActiveGene(BernaelDefOf.BX_GracePendulum);
+            if ((!hasSoul && !hasGrace) || !HasSoulSaturationLoss(pawn, hasSoul, hasGrace))
+            {
+                return false;
+            }
+            if (!HasValidSoulFeedingTarget(pawn))
+            {
+                return false;
+            }
+            return base.BreakCanOccur(pawn);
+        }
 
-            bool hasSoulEater = pawn.genes.HasActiveGene(BernaelDefOf.BX_SoulEater);
-            bool hasGrace = ModsConfig.IsActive("Sov.Nephilim") && pawn.genes.HasActiveGene(BernaelDefOf.GS_Grace_New);
-            if (!hasSoulEater && !hasGrace)
+        private static bool HasSoulSaturationLoss(Pawn pawn, bool hasSoul, bool hasGrace)
+        {
+            if (hasSoul)
             {
-                return false;
-            }
-            if (!base.BreakCanOccur(pawn))
-            {
-                return false;
-            }
-
-            Gene_Soul soulGene = pawn.genes?.GetFirstGeneOfType<Gene_Soul>();
-            if (soulGene != null && soulGene.Active && soulGene.Value > 0f)
-            {
-                return false;
+                Gene_Soul soulGene = pawn.genes.GetFirstGeneOfType<Gene_Soul>();
+                if (soulGene != null && soulGene.Active && soulGene.Value <= 0f)
+                {
+                    return true;
+                }
             }
             if (EBSGResourceGeneType != null && hasGrace)
             {
@@ -41,18 +50,17 @@ namespace Bernael_Xenotype
                 for (int i = 0; i < genesList.Count; i++)
                 {
                     Gene gene = genesList[i];
-                    if (gene == null || !gene.Active) continue;
-
-                    if (EBSGResourceGeneType.IsAssignableFrom(gene.GetType()))
+                    if (gene == null || !gene.Active)
                     {
-                        if (gene is Gene_Resource resourceGene && resourceGene.Value > 0f)
-                        {
-                            return false;
-                        }
+                        continue;
+                    }
+                    if (EBSGResourceGeneType.IsAssignableFrom(gene.GetType()) && gene is Gene_Resource resourceGene && resourceGene.Value <= 0f)
+                    {
+                        return true;
                     }
                 }
             }
-            return HasValidSoulFeedingTarget(pawn);
+            return false;
         }
 
         private static bool HasValidSoulFeedingTarget(Pawn pawn)

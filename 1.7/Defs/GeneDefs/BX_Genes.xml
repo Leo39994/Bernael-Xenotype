@@ -282,7 +282,7 @@
 	<GeneDef MayRequire="Sov.Nephilim">
 		<defName>BX_SoulPendulum</defName>
 		<label>Pendulum of Soul</label>
-		<description>Carriers of this gene that transforms an angel into a fallen one (and vice versa) when they are deprived of Grace and suffering from a mental break.</description>
+		<description>By consuming 10 Grace-restoring items, each use separated by at least 24 hours, the carrier gradually rekindles its lost Grace. Upon completing the process, the carrier undergoes a glorious apotheosis, emerging as a radiant being of golden splendor and celestial perfection.</description>
 		<geneClass>Bernael_Xenotype.Gene_Pendulum</geneClass>
 		<biostatCpx>1</biostatCpx>
 		<biostatMet>-1</biostatMet>
@@ -297,14 +297,14 @@
 				<backgroundPathArchite>UI/Icons/Genes/BX_XenogenesSoul</backgroundPathArchite>
 			</li>
 		</modExtensions>
-		<mentalBreakMtbDays>0.1</mentalBreakMtbDays>
-		<mentalBreakDef>BX_SoulFeedingFrenzy</mentalBreakDef>
 	</GeneDef>
 	
 	<GeneDef MayRequire="Sov.Nephilim">
 		<defName>BX_GracePendulum</defName>
 		<label>Pendulum of Grace</label>
-		<description>Carriers of this gene that transforms an angel into a fallen one (and vice versa) when they are deprived of Grace and suffering from a mental break.</description>
+		<description>If the carrier suffers a major mental break with no Grace remaining, they have a chance to enter a soul feeding frenzy.
+
+When Grace is completely depleted, the first consumption of soul essence during a soul feeding frenzy initiates the transformation. The carrier undergoes a sinister transfiguration, abandoning their former nature in favor of something darker and decidedly unnatural.</description>
 		<geneClass>Gene</geneClass>
 		<biostatCpx>1</biostatCpx>
 		<biostatMet>-1</biostatMet>
@@ -312,8 +312,6 @@
 		<displayOrderInCategory>62</displayOrderInCategory>
 		<iconPath>UI/Icons/Genes/BX_PendulumOfGrace</iconPath>
 		<prerequisite>GS_Grace_New</prerequisite>
-		<mentalBreakMtbDays>0.1</mentalBreakMtbDays>
-		<mentalBreakDef>BX_SoulFeedingFrenzy</mentalBreakDef>
 	</GeneDef>
 
 

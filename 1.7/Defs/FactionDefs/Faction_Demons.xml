@@ -44,6 +44,13 @@
     </backstoryFilters>
     <pawnGroupMakers Inherit="False">
       <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <BX_DarkDemon>1</BX_DarkDemon>
+        </options>
+      </li>
+      <li>
         <!-- Dark Demons -->
         <kindDef>BX_DarkDemons</kindDef>
         <commonality>100</commonality>

@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+
 	<GeneDef>
 		<defName>BX_EssenceHarvest</defName>
 		<label>essence harvest</label>
-		<description>The carrier can feed upon the psychic essence of living beings, drawing out their life force to nourish and empower itself. The extent of each feeding determines the consequences for the victim: light feeding leaves them weakened but recoverable, moderate feeding permanently impairs their psychic faculties, while extreme feeding can strip away their remaining consciousness, leaving them Hollowed. The essence consumed strengthens the carrier, at the expense of its prey. </description>
+		<description>The carrier can feed upon the psychic essence of living beings, drawing out their life force to nourish and empower itself. The extent of each feeding determines the consequences for the victim: light feeding leaves them weakened but recoverable, moderate feeding permanently impairs their psychic faculties, while extreme feeding can strip away their remaining consciousness, leaving them Hollowed. The essence consumed strengthens the carrier, at the expense of its prey.
+
+If the carrier suffers a major mental break with no essence remaining, they have a chance to enter a soul feeding frenzy.</description>
 		<iconPath>UI/Icons/Genes/BX_EssenceHarvest</iconPath>
 		<geneClass>Gene_Bloodfeeder</geneClass>
 		<prerequisite>BX_SoulEater</prerequisite>
@@ -27,4 +30,5 @@
 			</li>
 		</modExtensions>
 	</GeneDef>
+
 </Defs>

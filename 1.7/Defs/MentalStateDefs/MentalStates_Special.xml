@@ -12,16 +12,17 @@
     <recoveryMessage>{0} is no longer fleeing in terror.</recoveryMessage>
     <baseInspectLine>Mental state: Fleeing in terror</baseInspectLine>
     <blockNormalThoughts>true</blockNormalThoughts>
-    <minTicksBeforeRecovery>240</minTicksBeforeRecovery> 
+    <minTicksBeforeRecovery>240</minTicksBeforeRecovery>
     <maxTicksBeforeRecovery>600</maxTicksBeforeRecovery>
   </MentalStateDef>
 
   <MentalBreakDef>
     <defName>BX_SoulFeedingFrenzy</defName>
     <label>soul feeding frenzy</label>
-    <intensity>Extreme</intensity>
     <workerClass>Bernael_Xenotype.MentalBreakWorker_SoulFeedingFrenzy</workerClass>
     <mentalState>BX_SoulFeedingFrenzy</mentalState>
+    <baseCommonality>9999</baseCommonality>
+    <intensity>Major</intensity>
   </MentalBreakDef>
 
   <MentalStateDef ParentName="BaseMentalState">
